@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.db
+.env
+backend/pcos_care.db
+backend/storage/
+.venv/
+venv/
+.DS_Store

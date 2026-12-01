@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCOS CARE+ AI — Free Multilingual PCOS Health Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Public Header (shown when logged out or on landing) -->
+  <header id="public-header" class="public-header">
+    <div class="container header-inner">
+      <a href="#landing" class="brand" data-nav="landing">
+        <span class="brand-mark" aria-hidden="true">PC+</span>
+        <div>
+          <span class="brand-name">PCOS CARE+ AI</span>
+          <span class="brand-badge" data-i18n="freeBadge">100% Free</span>
+        </div>
+      </a>
+      <nav class="public-nav" aria-label="Primary">
+        <a href="#learn-public" data-nav="learn-public" data-i18n="navLearn">Learning Center</a>
+        <a href="#faq" data-nav="faq" data-i18n="navFaq">FAQ</a>
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn" data-lang="mr">मराठी</button>
+          <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+          <button type="button" class="lang-btn active" data-lang="en">English</button>
+        </div>
+        <button type="button" class="btn btn-ghost" id="btn-open-login" data-i18n="loginBtn">Log In</button>
+        <button type="button" class="btn btn-primary" id="btn-open-signup" data-i18n="signupBtn">Sign Up Free</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Authenticated App Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-top">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">PC+</span>
+          <div>
+            <span class="brand-name">PCOS CARE+ AI</span>
+            <span class="brand-badge" data-i18n="freeBadge">100% Free</span>
+          </div>
+        </div>
+        <button type="button" class="icon-btn mobile-only" id="btn-close-sidebar" aria-label="Close menu">✕</button>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <div class="privacy-pill">🔒 <span data-i18n="privacyFirst">Privacy-First & Free</span></div>
+        <button type="button" class="btn btn-ghost btn-sm full-width" id="btn-logout" data-i18n="logoutBtn">Log Out</button>
+      </div>
+    </aside>
+
+    <div class="app-main-wrap">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="btn-open-sidebar" aria-label="Open menu">☰</button>
+          <h1 id="page-title" class="page-title">Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="lang-switcher" role="group" aria-label="Language selector">
+            <button type="button" class="lang-btn" data-lang="mr">मराठी</button>
+            <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+            <button type="button" class="lang-btn" data-lang="en">English</button>
+          </div>
+          <span id="user-greeting" class="user-chip"></span>
+        </div>
+      </header>
+
+      <main id="app-content" class="app-content"></main>
+
+      <footer class="app-footer">
+        <p data-i18n="globalDisclaimer">Educational & self-tracking companion only. PCOS CARE+ AI does not diagnose diseases, prescribe medicines, or replace a qualified doctor.</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Public Main Container -->
+  <main id="public-main"></main>
+
+  <!-- Modal Container -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+  <script src="/static/i18n.js"></script>
+  <script src="/static/charts.js"></script>
+  <script src="/static/yoga.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
