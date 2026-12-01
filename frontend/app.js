@@ -332,6 +332,39 @@
 
     const bullets = (t("builtForIndiaList") || []).map((item) => `<li>${item}</li>`).join("");
 
+    const quickGuide = {
+      cycle: {
+        title: "पाळी अनियमित / उशिरा येणे",
+        food: "बाजरी/ज्वारीची भाकरी + तूर वरण + पालेभाजी + ताक",
+        yoga: "बद्धकोणासन (फुलपाखरू आसन) — रोज १० मिनिटे",
+        pose: "baddha_konasana",
+      },
+      fatigue: {
+        title: "खूप थकवा जाणवणे",
+        food: "शेंगदाणे व लिंबू घालून कांदा पोहे + १ ताजे फळ",
+        yoga: "सेतुबंधासन (पूल आसन) — रोज ८ मिनिटे",
+        pose: "setu_bandhasana",
+      },
+      bloating: {
+        title: "पोट फुगणे / अपचन",
+        food: "मूग डाळीची खिचडी + काकडी कोशिंबीर + जिरे ताक",
+        yoga: "पवनमुक्तासन — रोज ८ मिनिटे",
+        pose: "pawanmuktasana",
+      },
+      acne: {
+        title: "मुरुम / केस गळणे",
+        food: "मूग डाळीचे धिरडे + मेथी/पालक भाजी (साखर कमी)",
+        yoga: "भुजंगासन (नाग आसन) — रोज १० मिनिटे",
+        pose: "bhujangasana",
+      },
+      sleep: {
+        title: "झोप न लागणे / ताण",
+        food: "दुधी भाजी + १ पोळी + कोमट हळद दूध",
+        yoga: "बालासन (बाळ आसन) — रोज ८ मिनिटे",
+        pose: "balasana",
+      },
+    };
+
     main.innerHTML = `
       <section class="hero">
         <div class="container hero-grid">
@@ -344,15 +377,53 @@
               <button class="btn btn-secondary" id="hero-signup">${t("heroCtaPrimary")}</button>
             </div>
           </div>
-          <div class="card">
-            <span class="tag tag-accent">${t("freeBadge")}</span>
-            <h3 style="margin-top:10px;">${t("builtForIndiaTitle")}</h3>
-            <ul class="muted" style="padding-left:18px;margin:8px 0;">${bullets}</ul>
+          <div class="interactive-preview">
+            <span class="tag tag-accent">${t("freeBadge")} • आत्ताच तपासून पहा</span>
+            <h3 style="margin:10px 0 6px;">तुम्हाला कोणता त्रास होतोय? निवडा:</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;" id="landing-sym-pills">
+              <button type="button" class="sym-pill active" data-key="cycle">🗓️ पाळी अनियमित</button>
+              <button type="button" class="sym-pill" data-key="fatigue">😴 थकवा</button>
+              <button type="button" class="sym-pill" data-key="bloating">🫧 पोट फुगणे</button>
+              <button type="button" class="sym-pill" data-key="acne">✨ मुरुम / केस</button>
+              <button type="button" class="sym-pill" data-key="sleep">😟 झोप / ताण</button>
+            </div>
+            <div id="landing-sym-result"></div>
           </div>
         </div>
       </section>
 
       <section class="section">
+        <div class="container">
+          <div class="grid-2" style="align-items:start;">
+            <div class="card">
+              <h2 class="section-title" style="font-size:1.35rem;">🤖 मराठी AI ताईला विचारून पहा</h2>
+              <p class="muted">खालीलपैकी एका प्रश्नावर क्लिक करा:</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                <button type="button" class="btn btn-secondary btn-sm lp-ai-q" data-ans="PCOS ही महिलांमध्ये आढळणारी सामान्य हार्मोनल स्थिती आहे. घरगुती आहार (भाकरी, उसळ, भाजी), रोज ३० मिनिटे चालणे आणि डॉक्टरांच्या सल्ल्याने ती छान नियंत्रणात राहते.">PCOS म्हणजे काय?</button>
+                <button type="button" class="btn btn-secondary btn-sm lp-ai-q" data-ans="पाळी नियमित होण्यासाठी साखर व तळलेले पदार्थ कमी करा, रोज ३० मिनिटे चाला, बद्धकोणासन करा आणि तुमच्या नोंदींचा PDF कागद डॉक्टरांना दाखवा.">पाळी नियमित होण्यासाठी काय करू?</button>
+                <button type="button" class="btn btn-secondary btn-sm lp-ai-q" data-ans="होय! ज्वारी-बाजरी भाकरी, मूग-मटकी उसळ, पालेभाजी आणि ताक यामुळे रक्तातील साखर स्थिर राहते आणि PCOS मध्ये खूप फायदा होतो.">घरगुती जेवण कसे मदत करते?</button>
+              </div>
+              <div id="lp-ai-answer" class="notice-box" style="margin:0;">वरील बटणावर क्लिक करून उत्तर पहा! 👆</div>
+            </div>
+
+            <div class="card">
+              <h2 class="section-title" style="font-size:1.35rem;">💡 गैरसमज की सत्य? (क्लिक करून पहा)</h2>
+              <div style="display:grid;gap:10px;">
+                <div class="card myth-card" data-fact="सत्य: बारीक शरीरयष्टी असलेल्या महिलांनाही PCOS होऊ शकतो. प्रत्येकीसाठी संतुलित आहार व डॉक्टरांचा सल्ला महत्त्वाचा असतो.">
+                  <strong style="color:var(--danger);">गैरसमज:</strong> फक्त वजन जास्त असलेल्या महिलांनाच PCOS होतो का?
+                  <div class="muted myth-ans" style="margin-top:6px;"><em>(उत्तर पाहण्यासाठी येथे क्लिक करा)</em></div>
+                </div>
+                <div class="card myth-card" data-fact="सत्य: PCOS असलेल्या बहुतांश महिला नैसर्गिकरीत्या किंवा डॉक्टरांच्या साध्या मार्गदर्शनाने आई होऊ शकतात.">
+                  <strong style="color:var(--danger);">गैरसमज:</strong> PCOS असल्यास कधीही गर्भधारणा होत नाही का?
+                  <div class="muted myth-ans" style="margin-top:6px;"><em>(उत्तर पाहण्यासाठी येथे क्लिक करा)</em></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
         <div class="container">
           <h2 class="section-title">${t("whatIsPcosTitle")}</h2>
           <p class="section-sub">${t("whatIsPcosBody")}</p>
@@ -364,13 +435,50 @@
         </div>
       </section>
 
-      <section class="section" id="faq-section" style="background:#fff;border-top:1px solid var(--border);">
+      <section class="section" id="faq-section">
         <div class="container">
           <h2 class="section-title">${t("faqTitle")}</h2>
           ${faqHtml}
         </div>
       </section>
     `;
+
+    function showQuickSym(key) {
+      const item = quickGuide[key] || quickGuide.cycle;
+      const svg = (window.YOGA_POSES && window.YOGA_POSES[item.pose]) || "";
+      document.getElementById("landing-sym-result").innerHTML = `
+        <div style="display:grid;grid-template-columns:1fr 130px;gap:12px;align-items:center;">
+          <div>
+            <div style="margin-bottom:6px;"><strong>🥗 काय खावे:</strong> <span class="muted">${item.food}</span></div>
+            <div><strong>🧘‍♀️ कोणता योगा:</strong> <span class="muted">${item.yoga}</span></div>
+          </div>
+          <div>${svg}</div>
+        </div>
+      `;
+    }
+    showQuickSym("cycle");
+
+    document.querySelectorAll("#landing-sym-pills .sym-pill").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll("#landing-sym-pills .sym-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        showQuickSym(btn.dataset.key);
+      };
+    });
+
+    document.querySelectorAll(".lp-ai-q").forEach((btn) => {
+      btn.onclick = () => {
+        const ansEl = document.getElementById("lp-ai-answer");
+        ansEl.innerHTML = `<strong>🤖 ताईचे उत्तर:</strong> ${btn.dataset.ans}`;
+      };
+    });
+
+    document.querySelectorAll(".myth-card").forEach((card) => {
+      card.onclick = () => {
+        const ans = card.querySelector(".myth-ans");
+        ans.innerHTML = `<span style="color:var(--accent);font-weight:600;">${card.dataset.fact}</span>`;
+      };
+    });
 
     document.getElementById("hero-signup").onclick = showSignupModal;
     document.getElementById("hero-demo").onclick = () => loginWith("asha@pcoscare.in", "AshaCare@2026");
