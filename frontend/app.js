@@ -405,13 +405,15 @@
           <div class="card card-3d" style="margin-bottom:24px;">
             <h2 class="section-title" style="font-size:1.4rem;">✨ नियमित काळजी घेतल्यानंतरचा फरक (आधी आणि नंतर)</h2>
             <p class="muted" style="margin:0 0 12px;">योग्य घरगुती आहार, रोज चालणे आणि डॉक्टरांच्या मार्गदर्शनाने महिलांच्या आरोग्यात कसा सकारात्मक बदल दिसतो:</p>
-            <img src="/static/images/before_after_progress.jpg" alt="आधी आणि नंतरचा आरोग्य फरक" style="width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--border);" />
-            <div class="grid-2" style="margin-top:12px;">
-              <div class="notice-box" style="margin:0;border-left-color:var(--warning);background:#FFF9EC;">
-                <strong>आधी:</strong> खूप थकवा, अनियमित पाळी, ताण आणि काय खावे याचा गोंधळ.
-              </div>
-              <div class="notice-box" style="margin:0;border-left-color:var(--accent);background:var(--accent-soft);">
-                <strong>नंतर:</strong> ताजेतवाने वाटणे, भाकरी-उसळ संतुलित जेवण, रोज सकाळचे चालणे आणि शांत मन!
+            <div class="before-after-wrap">
+              <img src="/static/images/before_after_progress.jpg" alt="आधी आणि नंतरचा आरोग्य फरक" class="before-after-img" />
+              <div class="before-after-captions">
+                <div class="notice-box" style="margin:0;border-left-color:var(--warning);background:#FFF9EC;">
+                  <strong>⬅️ आधी (काळजी घेण्यापूर्वी):</strong> खूप थकवा, अनियमित पाळी, ताण आणि काय खावे याचा गोंधळ.
+                </div>
+                <div class="notice-box" style="margin:0;border-left-color:var(--accent);background:var(--accent-soft);">
+                  <strong>➡️ नंतर (नियमित काळजीनंतर):</strong> ताजेतवाने वाटणे, भाकरी-उसळ संतुलित जेवण, रोज सकाळचे चालणे आणि शांत मन!
+                </div>
               </div>
             </div>
           </div>
@@ -1376,8 +1378,18 @@
       </div>
 
       <div class="card" style="margin-bottom:18px;">
-        <h3 style="margin:0 0 6px;">✨ तुमचा प्रगती प्रवास (आधी आणि नंतर)</h3>
-        <img src="/static/images/before_after_progress.jpg" alt="आधी आणि नंतरचा आरोग्य प्रवास" style="width:100%;max-width:760px;height:auto;display:block;border-radius:12px;border:1px solid var(--border);margin-top:8px;" />
+        <h3 style="margin:0 0 10px;">✨ तुमचा प्रगती प्रवास (आधी आणि नंतर)</h3>
+        <div class="before-after-wrap">
+          <img src="/static/images/before_after_progress.jpg" alt="आधी आणि नंतरचा आरोग्य प्रवास" class="before-after-img" />
+          <div class="before-after-captions">
+            <div class="notice-box" style="margin:0;border-left-color:var(--warning);background:#FFF9EC;">
+              <strong>⬅️ आधी:</strong> थकवा, अनियमित पाळी आणि ताण.
+            </div>
+            <div class="notice-box" style="margin:0;border-left-color:var(--accent);background:var(--accent-soft);">
+              <strong>➡️ नंतर:</strong> संतुलित घरगुती जेवण, चालणे आणि शांत मन!
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="grid-2" style="margin-bottom:18px;">

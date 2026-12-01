@@ -925,18 +925,31 @@ th {
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   transform-style: preserve-3d;
 }
+
 .card-3d:hover {
   transform: perspective(900px) rotateX(2deg) rotateY(-3deg) translateY(-4px);
   box-shadow: 0 14px 28px rgba(118, 86, 200, 0.16);
 }
+
 .canvas-3d-wrap {
   background: radial-gradient(circle at top, #FFFFFF 0%, #F3EEFC 100%);
-  border: 2px solid var(--secondary); border-radius: 18px; padding: 14px; text-align: center;
+  border: 2px solid var(--secondary);
+  border-radius: 18px;
+  padding: 14px;
+  text-align: center;
 }
+
 #pcos-3d-canvas {
-  width: 100%; height: 270px; display: block; cursor: grab; touch-action: none;
+  width: 100%;
+  height: 270px;
+  display: block;
+  cursor: grab;
+  touch-action: none;
 }
-#pcos-3d-canvas:active { cursor: grabbing; }
+
+#pcos-3d-canvas:active {
+  cursor: grabbing;
+}
 
 #bg-interactive-canvas {
   position: fixed; inset: 0; width: 100vw; height: 100vh;
@@ -947,4 +960,19 @@ th {
 }
 .hero {
   background: linear-gradient(180deg, rgba(243, 238, 252, 0.72) 0%, rgba(250, 249, 252, 0.45) 100%);
+}
+
+.before-after-wrap {
+  max-width: 860px; margin: 0 auto;
+}
+.before-after-img {
+  width: 100%; height: auto; display: block;
+  border-radius: 14px; border: 1px solid var(--border);
+}
+.before-after-captions {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px; margin-top: 12px;
+}
+@media (max-width: 640px) {
+  .before-after-captions { grid-template-columns: 1fr; }
 }
