@@ -759,34 +759,114 @@ th {
 }
 
 .choice-card {
-  background: var(--surface); border: 2px solid var(--border); border-radius: 16px;
-  padding: 20px; text-align: left; cursor: pointer; font-family: inherit;
-  transition: all 0.16s ease; display: flex; flex-direction: column; gap: 6px; width: 100%;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.16s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
 }
-.choice-card:hover { border-color: var(--primary); background: var(--secondary-soft); transform: translateY(-2px); }
-.choice-icon { font-size: 2rem; line-height: 1; }
-.choice-title { font-size: 1.08rem; font-weight: 700; color: var(--text); }
-.choice-sub { font-size: 0.88rem; color: var(--text-muted); }
+
+.choice-card:hover {
+  border-color: var(--primary);
+  background: var(--secondary-soft);
+  transform: translateY(-2px);
+}
+
+.choice-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.choice-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.choice-sub {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
 .mood-btn {
-  flex: 1; min-width: 110px; padding: 14px 12px; border-radius: 14px; border: 2px solid var(--border);
-  background: var(--surface); font-family: inherit; font-size: 0.96rem; font-weight: 600; cursor: pointer;
+  flex: 1;
+  min-width: 110px;
+  padding: 14px 12px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
 }
-.mood-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+.mood-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
 
 .choice-card {
-  background: var(--surface); border: 2px solid var(--border); border-radius: 16px;
-  padding: 20px; text-align: left; cursor: pointer; font-family: inherit;
-  transition: all 0.16s ease; display: flex; flex-direction: column; gap: 6px; width: 100%;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.16s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
 }
-.choice-card:hover { border-color: var(--primary); background: var(--secondary-soft); transform: translateY(-2px); }
-.choice-icon { font-size: 2rem; line-height: 1; }
-.choice-title { font-size: 1.08rem; font-weight: 700; color: var(--text); }
-.choice-sub { font-size: 0.88rem; color: var(--text-muted); }
+
+.choice-card:hover {
+  border-color: var(--primary);
+  background: var(--secondary-soft);
+  transform: translateY(-2px);
+}
+
+.choice-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.choice-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.choice-sub {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
 .mood-btn {
-  flex: 1; min-width: 110px; padding: 14px 12px; border-radius: 14px; border: 2px solid var(--border);
-  background: var(--surface); font-family: inherit; font-size: 0.96rem; font-weight: 600; cursor: pointer;
+  flex: 1;
+  min-width: 110px;
+  padding: 14px 12px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
 }
-.mood-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+.mood-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
 
 .sym-pill {
   padding: 9px 15px; border-radius: 999px; border: 2px solid var(--border);
@@ -809,3 +889,20 @@ th {
   border: 2px solid var(--border);
 }
 .myth-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+.card-3d {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transform-style: preserve-3d;
+}
+.card-3d:hover {
+  transform: perspective(900px) rotateX(2deg) rotateY(-3deg) translateY(-4px);
+  box-shadow: 0 14px 28px rgba(118, 86, 200, 0.16);
+}
+.canvas-3d-wrap {
+  background: radial-gradient(circle at top, #FFFFFF 0%, #F3EEFC 100%);
+  border: 2px solid var(--secondary); border-radius: 18px; padding: 14px; text-align: center;
+}
+#pcos-3d-canvas {
+  width: 100%; height: 270px; display: block; cursor: grab; touch-action: none;
+}
+#pcos-3d-canvas:active { cursor: grabbing; }

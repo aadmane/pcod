@@ -377,9 +377,14 @@
               <button class="btn btn-secondary" id="hero-signup">${t("heroCtaPrimary")}</button>
             </div>
           </div>
-          <div class="interactive-preview">
-            <span class="tag tag-accent">${t("freeBadge")} • आत्ताच तपासून पहा</span>
-            <h3 style="margin:10px 0 6px;">तुम्हाला कोणता त्रास होतोय? निवडा:</h3>
+          <div class="interactive-preview card-3d">
+            <span class="tag tag-accent">${t("freeBadge")} • 3D इंटरअ‍ॅक्टिव्ह</span>
+            <h3 style="margin:8px 0 4px;">PCOS बरे होण्याचे ५ स्तंभ (बोटाने फिरवून पहा)</h3>
+            <div class="canvas-3d-wrap">
+              <canvas id="pcos-3d-canvas"></canvas>
+              <div id="scene3d-tip" class="notice-box" style="margin:8px 0 0;text-align:left;">👆 वरील 3D गोलावर बोटाने फिरवा किंवा कोणत्याही गोलावर क्लिक करा!</div>
+            </div>
+            <h4 style="margin:14px 0 6px;">तुम्हाला कोणता त्रास होतोय? निवडा:</h4>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;" id="landing-sym-pills">
               <button type="button" class="sym-pill active" data-key="cycle">🗓️ पाळी अनियमित</button>
               <button type="button" class="sym-pill" data-key="fatigue">😴 थकवा</button>
@@ -457,6 +462,12 @@
       `;
     }
     showQuickSym("cycle");
+    if (window.PCOSScene3D) {
+      window.PCOSScene3D.mount("pcos-3d-canvas", (node) => {
+        const tipBox = document.getElementById("scene3d-tip");
+        if (tipBox) tipBox.innerHTML = `<strong>${node.label}:</strong> ${node.tip}`;
+      });
+    }
 
     document.querySelectorAll("#landing-sym-pills .sym-pill").forEach((btn) => {
       btn.onclick = () => {
