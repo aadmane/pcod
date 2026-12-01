@@ -139,3 +139,79 @@ window.PCOSScene3D = {
     draw();
   },
 };
+
+window.PCOSScene3D.mountBackground = function (canvasId) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  let w = 0;
+  let h = 0;
+  const mouse = { x: -9999, y: -9999 };
+  const colors = ["rgba(118, 86, 200, 0.16)", "rgba(217, 199, 250, 0.32)", "rgba(44, 156, 138, 0.16)"];
+  const orbs = Array.from({ length: 24 }, (_, i) => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: 10 + (i % 5) * 9,
+    vx: (Math.random() - 0.5) * 0.00045,
+    vy: (Math.random() - 0.5) * 0.00045,
+    color: colors[i % colors.length],
+  }));
+
+  function resize() {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = w;
+    canvas.height = h;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  window.addEventListener("pointermove", (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  function tick() {
+    ctx.clearRect(0, 0, w, h);
+    const pts = [];
+    for (const o of orbs) {
+      o.x += o.vx;
+      o.y += o.vy;
+      if (o.x < 0 || o.x > 1) o.vx *= -1;
+      if (o.y < 0 || o.y > 1) o.vy *= -1;
+      let px = o.x * w;
+      let py = o.y * h;
+      const dx = mouse.x - px;
+      const dy = mouse.y - py;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 180 && dist > 1) {
+        px -= (dx / dist) * (180 - dist) * 0.12;
+        py -= (dy / dist) * (180 - dist) * 0.12;
+      }
+      pts.push({ px, py, r: o.r, color: o.color });
+    }
+
+    // Soft connecting lines near cursor or close orbs
+    ctx.lineWidth = 1;
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        const d = Math.hypot(pts[i].px - pts[j].px, pts[i].py - pts[j].py);
+        if (d < 170) {
+          ctx.strokeStyle = `rgba(118, 86, 200, ${0.12 * (1 - d / 170)})`;
+          ctx.beginPath();
+          ctx.moveTo(pts[i].px, pts[i].py);
+          ctx.lineTo(pts[j].px, pts[j].py);
+          ctx.stroke();
+        }
+      }
+    }
+
+    for (const p of pts) {
+      ctx.beginPath();
+      ctx.arc(p.px, p.py, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+};

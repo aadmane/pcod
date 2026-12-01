@@ -1732,6 +1732,9 @@
   document.getElementById("btn-close-sidebar").onclick = () => document.getElementById("sidebar").classList.remove("open");
 
   async function init() {
+    if (window.PCOSScene3D && window.PCOSScene3D.mountBackground) {
+      window.PCOSScene3D.mountBackground("bg-interactive-canvas");
+    }
     setLanguage(state.lang);
     if (state.token) {
       try {
