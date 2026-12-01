@@ -377,7 +377,7 @@
               <button class="btn btn-secondary" id="hero-signup">${t("heroCtaPrimary")}</button>
             </div>
             <div style="margin-top:18px;">
-              <img src="/static/images/village_women_hero.jpg" alt="गावातील महिलांसाठी सोपा PCOS आरोग्य सोबती" style="width:100%;max-height:240px;object-fit:cover;border-radius:16px;border:2px solid var(--secondary);box-shadow:var(--shadow);" />
+              <img src="/static/images/village_women_hero.jpg" alt="गावातील महिलांसाठी सोपा PCOS आरोग्य सोबती" style="width:100%;height:auto;display:block;border-radius:16px;border:2px solid var(--secondary);box-shadow:var(--shadow);" />
             </div>
           </div>
           <div class="interactive-preview card-3d">
@@ -405,7 +405,7 @@
           <div class="card card-3d" style="margin-bottom:24px;">
             <h2 class="section-title" style="font-size:1.4rem;">✨ नियमित काळजी घेतल्यानंतरचा फरक (आधी आणि नंतर)</h2>
             <p class="muted" style="margin:0 0 12px;">योग्य घरगुती आहार, रोज चालणे आणि डॉक्टरांच्या मार्गदर्शनाने महिलांच्या आरोग्यात कसा सकारात्मक बदल दिसतो:</p>
-            <img src="/static/images/before_after_progress.jpg" alt="आधी आणि नंतरचा आरोग्य फरक" style="width:100%;max-height:340px;object-fit:cover;border-radius:14px;border:1px solid var(--border);" />
+            <img src="/static/images/before_after_progress.jpg" alt="आधी आणि नंतरचा आरोग्य फरक" style="width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--border);" />
             <div class="grid-2" style="margin-top:12px;">
               <div class="notice-box" style="margin:0;border-left-color:var(--warning);background:#FFF9EC;">
                 <strong>आधी:</strong> खूप थकवा, अनियमित पाळी, ताण आणि काय खावे याचा गोंधळ.
@@ -1377,7 +1377,7 @@
 
       <div class="card" style="margin-bottom:18px;">
         <h3 style="margin:0 0 6px;">✨ तुमचा प्रगती प्रवास (आधी आणि नंतर)</h3>
-        <img src="/static/images/before_after_progress.jpg" alt="आधी आणि नंतरचा आरोग्य प्रवास" style="width:100%;max-height:240px;object-fit:cover;border-radius:12px;border:1px solid var(--border);margin-top:8px;" />
+        <img src="/static/images/before_after_progress.jpg" alt="आधी आणि नंतरचा आरोग्य प्रवास" style="width:100%;max-width:760px;height:auto;display:block;border-radius:12px;border:1px solid var(--border);margin-top:8px;" />
       </div>
 
       <div class="grid-2" style="margin-bottom:18px;">
