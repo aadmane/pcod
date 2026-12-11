@@ -72,7 +72,7 @@
       el.textContent = t(el.dataset.i18n);
     });
     if (state.user && state.token) {
-      api("/api/profile", { method: "PUT", body: JSON.stringify({ language: lang }) }).catch(() => {});
+      api("/api/profile", { method: "PUT", body: JSON.stringify({ language: lang }) }).catch(() => { });
     }
     updateShellVisibility();
     renderCurrentView();
@@ -598,8 +598,8 @@
         <h2 style="margin:0 0 6px;">नमस्कार, ${state.user.full_name}! 🙏</h2>
         <p class="muted" style="margin:0;font-size:0.98rem;">
           ${data.cycle_status.cycle_day
-            ? `तुमच्या पाळीचा आज <strong>${data.cycle_status.cycle_day} वा दिवस</strong> आहे.`
-            : "तुमच्या आरोग्याची नोंद ठेवण्यासाठी खालीलपैकी एक पर्याय निवडा."}
+        ? `तुमच्या पाळीचा आज <strong>${data.cycle_status.cycle_day} वा दिवस</strong> आहे.`
+        : "तुमच्या आरोग्याची नोंद ठेवण्यासाठी खालीलपैकी एक पर्याय निवडा."}
         </p>
       </div>
 
@@ -811,7 +811,7 @@
 
     window.PCOSCharts.renderPeriodCalendar("cycle-calendar", data.cycles, data.prediction);
     const chartItems = data.cycles.filter((c) => c.cycle_length_days).slice(0, 8).reverse().map((c) => ({ label: c.start_date.slice(5), value: c.cycle_length_days }));
-    window.PCOSCharts.renderBarChart("cycle-length-chart", chartItems, "#D93848", "");
+    window.PCOSCharts.renderBarChart("cycle-length-chart", chartItems, "#D93848", " दिवस", "अंतर (दिवस)", "पाळीची तारीख");
 
     const startInp = document.getElementById("cyc-start-input");
     const endInp = document.getElementById("cyc-end-input");
@@ -1105,7 +1105,7 @@
             <div class="grid-2">
               <div class="form-group">
                 <label>${t("nutrition.day")}</label>
-                <select name="day_of_week">${["सोमवार","मंगळवार","बुधवार","गुरुवार","शुक्रवार","शनिवार","रविवार"].map((d) => `<option>${d}</option>`).join("")}</select>
+                <select name="day_of_week">${["सोमवार", "मंगळवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार", "रविवार"].map((d) => `<option>${d}</option>`).join("")}</select>
               </div>
               <div class="form-group">
                 <label>${t("nutrition.slot")}</label>
@@ -1514,7 +1514,7 @@
       URL.revokeObjectURL(url);
     };
     window.PCOSCharts.renderTrendLine("prog-sym-chart", symPts, "#2C9C8A", 5);
-    window.PCOSCharts.renderBarChart("prog-cyc-chart", cycItems, "#7656C8", "");
+    window.PCOSCharts.renderBarChart("prog-cyc-chart", cycItems, "#7656C8", " दिवस", "अंतर (दिवस)", "पाळीची तारीख");
     document.getElementById("goal-form").onsubmit = async (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);

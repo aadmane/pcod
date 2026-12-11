@@ -1,32 +1,62 @@
 window.PCOSCharts = {
-  renderBarChart(containerId, items, color = "#7656C8", unit = "") {
+  renderBarChart(containerId, items, color = "#7656C8", unit = "", yLabel = "", xLabel = "") {
     const el = document.getElementById(containerId);
     if (!el) return;
     if (!items || !items.length) {
-      el.innerHTML = `<p class="muted">Not enough data to display chart yet.</p>`;
+      el.innerHTML = `<p class="muted">तक्ता पाहण्यासाठी किमान २ पाळ्या नोंदवा.</p>`;
       return;
     }
     const maxVal = Math.max(...items.map((i) => i.value), 1);
-    const width = 460;
-    const height = 180;
-    const barW = Math.max(22, Math.floor((width - 40) / items.length) - 10);
+    const width = 480;
+    const height = 215;
+    const padLeft = 48;
+    const padRight = 16;
+    const topY = 26;
+    const baseY = 162;
+    const chartH = baseY - topY;
+    const usableW = width - padLeft - padRight;
+    const stepW = usableW / items.length;
+    const barW = Math.min(64, Math.max(24, stepW * 0.56));
+
+    const midVal = Math.round(maxVal / 2);
+    const gridLines = [0, midVal, maxVal].map((v) => {
+      const y = baseY - (v / maxVal) * chartH;
+      return `
+        <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="#E7E2F3" stroke-dasharray="3 3" />
+        <text x="${padLeft - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#5C5775">${v}</text>
+      `;
+    }).join("");
 
     const bars = items
       .map((item, idx) => {
-        const h = Math.round((item.value / maxVal) * 115);
-        const x = 24 + idx * (barW + 10);
-        const y = 140 - h;
+        const h = Math.round((item.value / maxVal) * chartH);
+        const x = padLeft + idx * stepW + (stepW - barW) / 2;
+        const y = baseY - h;
         return `
           <g>
             <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="6" fill="${color}" opacity="0.9"></rect>
-            <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="11" fill="#252238" font-weight="600">${item.value}${unit}</text>
-            <text x="${x + barW / 2}" y="160" text-anchor="middle" font-size="10" fill="#5C5775">${item.label}</text>
+            <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="11" fill="#252238" font-weight="700">${item.value}${unit}</text>
+            <text x="${x + barW / 2}" y="${baseY + 15}" text-anchor="middle" font-size="10.5" fill="#5C5775" font-weight="600">${item.label}</text>
           </g>
         `;
       })
       .join("");
 
-    el.innerHTML = `<svg viewBox="0 0 ${width} ${height}" width="100%" height="180" role="img" aria-label="Bar chart">${bars}</svg>`;
+    const yAxisTitle = yLabel
+      ? `<text x="14" y="${(topY + baseY) / 2}" text-anchor="middle" font-size="11" font-weight="700" fill="#252238" transform="rotate(-90 14 ${(topY + baseY) / 2})">${yLabel}</text>`
+      : "";
+    const xAxisTitle = xLabel
+      ? `<text x="${padLeft + usableW / 2}" y="${height - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#252238">${xLabel}</text>`
+      : "";
+
+    el.innerHTML = `<svg viewBox="0 0 ${width} ${height}" width="100%" height="215" role="img" aria-label="Bar chart">
+      ${gridLines}
+      <line x1="${padLeft}" y1="${topY}" x2="${padLeft}" y2="${baseY}" stroke="#B8B0CE" stroke-width="1.2" />
+      <line x1="${padLeft}" y1="${baseY}" x2="${width - padRight}" y2="${baseY}" stroke="#B8B0CE" stroke-width="1.2" />
+      ${bars}
+      ${yAxisTitle}
+      ${xAxisTitle}
+    </svg>`;
   },
 
   renderTrendLine(containerId, points, color = "#2C9C8A", maxScale = 5) {
