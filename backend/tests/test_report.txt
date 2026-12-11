@@ -1,0 +1,20 @@
+﻿TOTAL=19 PASSED=19 FAILED=0 AVG_MS=10.77
+  [PASS] Health check: 0.0 ms
+  [PASS] Demo user login (scrypt): 56.43 ms
+  [PASS] Dashboard summary: 10.45 ms
+  [PASS] Cycle prediction (>=2 cycles): 0.89 ms
+  [PASS] Symptom log + auto-diet: 8.81 ms
+  [PASS] RAG Response (Marathi): 4.64 ms
+  [PASS] RAG Response (Hindi): 1.66 ms
+  [PASS] Safety Guardrail (Medication query): 1.55 ms
+  [PASS] Doctor Visit Prep (MR): 2.3 ms
+  [PASS] PDF 1.4 Export: 10.07 ms
+  [PASS] Nutrition catalog: 0.0 ms
+  [PASS] Fitness plans: 0.0 ms
+  [PASS] Learning articles: 2.56 ms
+  [PASS] FAQs: 0.99 ms
+  [PASS] Medical records list: 1.18 ms
+  [PASS] Reminders list: 0.74 ms
+  [PASS] RBAC block non-admin (403): 0.01 ms
+  [PASS] Admin anonymized analytics (200): 4.23 ms
+  [PASS] Signup + JSON Export + Delete: 98.2 ms

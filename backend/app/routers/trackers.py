@@ -220,12 +220,13 @@ def list_cycles(user: User = Depends(get_current_user), db: Session = Depends(ge
 
 @router.post("/cycles", status_code=status.HTTP_201_CREATED)
 def create_cycle(payload: CycleCreateRequest, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    if payload.end_date and payload.end_date < payload.start_date:
+    end_dt = payload.end_date or (payload.start_date + timedelta(days=4))
+    if end_dt < payload.start_date:
         raise HTTPException(status_code=400, detail="End date cannot be earlier than start date.")
     c = MenstrualCycle(
         user_id=user.id,
         start_date=payload.start_date,
-        end_date=payload.end_date,
+        end_date=end_dt,
         flow_level=payload.flow_level,
         cramps_severity=payload.cramps_severity,
         pain_notes=payload.pain_notes.strip(),

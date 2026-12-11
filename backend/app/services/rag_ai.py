@@ -8,6 +8,22 @@ from ..models import DailyCheckin, MedicalRecord, MenstrualCycle, SymptomLog, Us
 
 VERIFIED_KB = [
     {
+        "id": "kb-pcod-vs-pcos",
+        "keywords": ["difference", "pcod vs pcos", "फरक", "अंतर", "same", "सारखे", "एक ही"],
+        "source": "PCOS CARE+ Medical Knowledge Base",
+        "en": "PCOD and PCOS are closely related hormonal conditions. PCOD (Polycystic Ovarian Disease) is often milder and linked to lifestyle and ovarian eggs maturing partially, while PCOS (Polycystic Ovary Syndrome) is a broader metabolic and endocrine syndrome. In both, balanced home food, regular walking, sleep, and timely medical guidance help greatly.",
+        "mr": "PCOD आणि PCOS या दोन्ही स्त्रियांमधील हार्मोनल स्थिती आहेत. PCOD मध्ये अंडाशयातील स्त्रीबीज अर्धवट तयार होतात आणि जीवनशैलीत बदल करून तो लवकर आटोक्यात येतो; तर PCOS मध्ये हार्मोन्स व इन्सुलिनवर अधिक परिणाम होतो. दोन्हींवर घरगुती आहार, रोज चालणे आणि डॉक्टरांचा सल्ला खूप उपयोगी ठरतो.",
+        "hi": "PCOD और PCOS दोनों हार्मोनल स्थितियां हैं। PCOD अक्सर जीवनशैली में बदलाव से जल्दी संभल जाता है, जबकि PCOS में मेटाबॉलिक व हार्मोनल असर अधिक होता है। दोनों में संतुलित घर का खाना, रोज़ चलना और डॉक्टर की सलाह मददगार है।",
+    },
+    {
+        "id": "kb-when-doctor",
+        "keywords": ["doctor", "gynecologist", "clinic", "डॉक्टर", "दवाखाना", "कधी जावे", "कब जाएं", "hospital", "pain", "heavy", "bleeding"],
+        "source": "PCOS CARE+ Clinical Guidance",
+        "en": "Please visit a gynecologist if your periods are delayed beyond 45 days, if bleeding lasts more than 7 days or is unusually heavy, if cramps are severe, or if acne/hair fall/fatigue continues despite home care. Carry your PCOS CARE+ AI Personal Health Summary PDF to help your doctor.",
+        "mr": "जर पाळी ४५ दिवसांपेक्षा जास्त उशिरा येत असेल, ७ दिवसांपेक्षा जास्त किंवा खूप जास्त रक्तस्त्राव होत असेल, पोटात असह्य दुखत असेल किंवा घरगुती काळजी घेऊनही थकवा/मुरुम कायम असतील तर नक्की स्त्रीरोगतज्ज्ञांना (Gynecologist) भेटा. जाताना तुमचा आरोग्य सारांश PDF कागद सोबत न्या.",
+        "hi": "यदि पीरियड 45 दिनों से अधिक लेट हो, 7 दिनों से ज्यादा भारी ब्लीडिंग हो, या तेज दर्द व लगातार थकान रहे, तो कृपया स्त्रीरोग विशेषज्ञ (Gynecologist) से मिलें और अपनी PDF रिपोर्ट साथ ले जाएं।",
+    },
+    {
         "id": "kb-recover-manage-pcos",
         "keywords": ["recover", "cure", "reduce", "control", "कमी", "बरा", "नियंत्रण", "उपाय", "ठीक", "कम कैसे", "ठीक कैसे"],
         "source": "PCOS CARE+ Evidence-Based Recovery & Management Guide (Reviewed by Dr. Priya Deshmukh, MD)",
@@ -88,6 +104,17 @@ def _build_personal_context(db: Session, user: User, lang: str) -> str:
     checkins = db.query(DailyCheckin).filter(DailyCheckin.user_id == user.id).order_by(DailyCheckin.checkin_date.desc()).limit(3).all()
 
     parts = []
+    hp = user.health_profile
+    if hp and (hp.age or hp.weight_kg):
+        age_txt = f"{hp.age} वर्षे" if hp.age else ""
+        wt_txt = f"{hp.weight_kg} kg" if hp.weight_kg else ""
+        if lang == "mr":
+            parts.append(f"प्रोफाइल माहिती: {('वय ' + age_txt) if age_txt else ''} {('वजन ' + wt_txt) if wt_txt else ''}".strip() + ".")
+        elif lang == "hi":
+            parts.append(f"प्रोफ़ाइल: {('आयु ' + str(hp.age) + ' वर्ष') if hp.age else ''} {('वजन ' + wt_txt) if wt_txt else ''}".strip() + ".")
+        else:
+            parts.append(f"Profile: {('Age ' + str(hp.age)) if hp.age else ''} {('Weight ' + wt_txt) if wt_txt else ''}".strip() + ".")
+
     if cycles:
         latest = cycles[0]
         days_ago = (date.today() - latest.start_date).days

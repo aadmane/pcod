@@ -112,7 +112,7 @@ window.PCOSCharts = {
     el.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
         <strong>${monthName}</strong>
-        <span class="muted"><span class="tag" style="background:#7656C8;color:#fff">Period</span> <span class="tag">Estimated Window</span></span>
+        <span class="muted"><span class="tag" style="background:#D93848;color:#fff">Period</span> <span class="tag">Estimated Window</span></span>
       </div>
       <div class="calendar-grid">${heads}${cells}</div>
     `;

@@ -42,6 +42,8 @@ class HealthProfile(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), unique=True, nullable=False)
+    age = Column(Integer, nullable=True)
+    weight_kg = Column(Float, nullable=True)
     average_cycle_length = Column(Integer, default=30)
     last_period_start = Column(Date, nullable=True)
     dietary_preference = Column(String(30), default="veg")  # veg | non_veg | eggitarian

@@ -542,13 +542,19 @@ def download_progress_pdf(user: User = Depends(get_current_user), db: Session = 
     checkins = db.query(DailyCheckin).filter(DailyCheckin.user_id == user.id).order_by(DailyCheckin.checkin_date.desc()).limit(14).all()
     records = db.query(MedicalRecord).filter(MedicalRecord.user_id == user.id).order_by(MedicalRecord.report_date.desc()).limit(6).all()
 
+    hp = user.health_profile
+    age_str = f"{hp.age} years" if (hp and hp.age) else "Not specified"
+    weight_str = f"{hp.weight_kg} kg" if (hp and hp.weight_kg) else "Not specified"
+
     lines = [
-        f"Patient Name: {user.full_name}",
+        f"Name: {user.full_name}",
+        f"Age: {age_str}   |   Weight: {weight_str}",
+        f"Age Group: {user.age_group}",
         f"Generated On: {date.today()}",
-        "Platform: PCOS CARE+ AI (100% Free Digital Health Companion)",
+        "Platform: PCOS CARE+ AI (Free Digital Health Companion)",
         "",
-        "MEDICAL DISCLAIMER:",
-        "This personal health summary is generated from user-logged data for doctor discussion.",
+        "DISCLAIMER:",
+        "This personal health summary is generated from user-logged data for personal reference.",
         "It is not a medical diagnosis or prescription.",
         "",
         "1. RECENT MENSTRUAL CYCLES:",
@@ -585,7 +591,7 @@ def download_progress_pdf(user: User = Depends(get_current_user), db: Session = 
     else:
         lines.append(" - No medical records uploaded yet.")
 
-    pdf_bytes = build_simple_pdf("PCOS CARE+ AI - Personal Health & Doctor Visit Summary", lines)
+    pdf_bytes = build_simple_pdf("PCOS CARE+ AI - Personal Health Summary", lines)
     log_audit(db, user.id, "pdf_report_downloaded", "progress_report", str(user.id))
     return Response(
         content=pdf_bytes,

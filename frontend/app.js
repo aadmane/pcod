@@ -522,11 +522,21 @@
         <h2>तुमच्याबद्दल थोडी माहिती भरा</h2>
         <p class="muted">यामुळे तुम्हाला योग्य घरगुती आहार आणि वेळेची माहिती देता येईल.</p>
         <form id="onboarding-form">
-          <div class="grid-2">
+          <div class="grid-3">
+            <div class="form-group">
+              <label>तुमचे वय (वर्षे)</label>
+              <input type="number" name="age" value="${hp.age || 24}" min="18" max="100" required />
+            </div>
+            <div class="form-group">
+              <label>सध्याचे वजन (kg)</label>
+              <input type="number" step="0.5" name="weight_kg" value="${hp.weight_kg || 56}" min="25" max="250" required />
+            </div>
             <div class="form-group">
               <label>पाळी साधारण किती दिवसांनी येते?</label>
               <input type="number" name="average_cycle_length" value="${hp.average_cycle_length || 30}" min="15" max="120" />
             </div>
+          </div>
+          <div class="grid-2">
             <div class="form-group">
               <label>जेवणाची आवड</label>
               <select name="dietary_preference">
@@ -534,14 +544,14 @@
                 <option value="non_veg" ${hp.dietary_preference === "non_veg" ? "selected" : ""}>${t("nutrition.nonVeg")}</option>
               </select>
             </div>
-          </div>
-          <div class="form-group">
-            <label>चालणे / व्यायाम</label>
-            <select name="activity_level">
-              <option value="beginner">नवीन सुरुवात</option>
-              <option value="moderate">आठवड्यातून २–४ दिवस</option>
-              <option value="active">दररोज नियमित</option>
-            </select>
+            <div class="form-group">
+              <label>चालणे / व्यायाम</label>
+              <select name="activity_level">
+                <option value="beginner">नवीन सुरुवात</option>
+                <option value="moderate">आठवड्यातून २–४ दिवस</option>
+                <option value="active">दररोज नियमित</option>
+              </select>
+            </div>
           </div>
           <div class="form-group">
             <label>मुख्य ध्येय</label>
@@ -558,6 +568,8 @@
         method: "PUT",
         body: JSON.stringify({
           onboarding_completed: true,
+          age: Number(fd.get("age")),
+          weight_kg: Number(fd.get("weight_kg")),
           average_cycle_length: Number(fd.get("average_cycle_length")),
           dietary_preference: fd.get("dietary_preference"),
           activity_level: fd.get("activity_level"),
@@ -672,10 +684,10 @@
 
       <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
         <div>
-          <strong>दवाखान्यात डॉक्टरांना दाखवण्यासाठी कागद हवा आहे का?</strong>
-          <div class="muted">तुमच्या सर्व नोंदी एका पानावर मिळवा.</div>
+          <strong>तुमच्या संपूर्ण आरोग्याचा सारांश रिपोर्ट हवा आहे का?</strong>
+          <div class="muted">तुमचे वय, वजन व सर्व नोंदी एका पानावर (PDF) मिळवा.</div>
         </div>
-        <button type="button" class="btn btn-accent" id="qa-pdf">📄 डॉक्टरांसाठी कागद घ्या</button>
+        <button type="button" class="btn btn-accent" id="qa-pdf">📄 आरोग्य सारांश रिपोर्ट घ्या</button>
       </div>
     `;
 
@@ -732,6 +744,9 @@
         </div>`
       : `<div class="disclaimer-box">${t("cycles.needTwo")}</div>`;
 
+    let selectedFlow = "moderate";
+    let selectedCramps = 2;
+
     document.getElementById("app-content").innerHTML = `
       ${predHtml}
       <div class="grid-2">
@@ -739,31 +754,29 @@
           <h3>${t("cycles.logTitle")}</h3>
           <form id="cycle-form">
             <div class="grid-2">
-              <div class="form-group"><label>${t("cycles.startDate")}</label><input type="date" name="start_date" required /></div>
-              <div class="form-group"><label>${t("cycles.endDate")}</label><input type="date" name="end_date" /></div>
+              <div class="form-group"><label>${t("cycles.startDate")}</label><input type="date" name="start_date" id="cyc-start-input" required /></div>
+              <div class="form-group"><label>${t("cycles.endDate")} <small class="muted">(आपोआप ४ दिवस)</small></label><input type="date" name="end_date" id="cyc-end-input" /></div>
             </div>
-            <div class="grid-2">
-              <div class="form-group">
-                <label>${t("cycles.flowLevel")}</label>
-                <select name="flow_level">
-                  <option value="spotting">${t("cycles.flowSpotting")}</option>
-                  <option value="light">${t("cycles.flowLight")}</option>
-                  <option value="moderate" selected>${t("cycles.flowModerate")}</option>
-                  <option value="heavy">${t("cycles.flowHeavy")}</option>
-                </select>
+            <div class="form-group">
+              <label>${t("cycles.flowLevel")}</label>
+              <div class="pill-row" id="flow-pills">
+                <button type="button" class="sev-pill" data-flow="spotting">${t("cycles.flowSpotting")}</button>
+                <button type="button" class="sev-pill" data-flow="light">${t("cycles.flowLight")}</button>
+                <button type="button" class="sev-pill active" data-flow="moderate">${t("cycles.flowModerate")}</button>
+                <button type="button" class="sev-pill" data-flow="heavy">${t("cycles.flowHeavy")}</button>
               </div>
-              <div class="form-group">
-                <label>पोटदुखी / त्रास किती आहे?</label>
-                <select name="cramps_severity">
-                  <option value="0">अजिबात नाही</option>
-                  <option value="2" selected>थोडा</option>
-                  <option value="3">मध्यम</option>
-                  <option value="5">खूप जास्त</option>
-                </select>
+            </div>
+            <div class="form-group">
+              <label>पोटदुखी / त्रास किती आहे?</label>
+              <div class="pill-row" id="cramp-pills">
+                <button type="button" class="sev-pill" data-cramps="0">अजिबात नाही</button>
+                <button type="button" class="sev-pill active" data-cramps="2">थोडा</button>
+                <button type="button" class="sev-pill" data-cramps="3">मध्यम</button>
+                <button type="button" class="sev-pill" data-cramps="5">खूप जास्त</button>
               </div>
             </div>
             <div class="form-group"><label>${t("dash.notesLabel")}</label><input type="text" name="pain_notes" placeholder="${t("cycles.notesPh")}" /></div>
-            <button type="submit" class="btn btn-primary">${t("cycles.saveCycle")}</button>
+            <button type="submit" class="btn btn-primary full-width">${t("cycles.saveCycle")}</button>
           </form>
         </div>
         <div class="card">
@@ -798,7 +811,31 @@
 
     window.PCOSCharts.renderPeriodCalendar("cycle-calendar", data.cycles, data.prediction);
     const chartItems = data.cycles.filter((c) => c.cycle_length_days).slice(0, 8).reverse().map((c) => ({ label: c.start_date.slice(5), value: c.cycle_length_days }));
-    window.PCOSCharts.renderBarChart("cycle-length-chart", chartItems, "#7656C8", "");
+    window.PCOSCharts.renderBarChart("cycle-length-chart", chartItems, "#D93848", "");
+
+    const startInp = document.getElementById("cyc-start-input");
+    const endInp = document.getElementById("cyc-end-input");
+    startInp.addEventListener("change", () => {
+      if (!startInp.value) return;
+      const d = new Date(startInp.value + "T00:00:00");
+      d.setDate(d.getDate() + 4);
+      endInp.value = d.toISOString().slice(0, 10);
+    });
+
+    document.querySelectorAll("#flow-pills .sev-pill").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#flow-pills .sev-pill").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        selectedFlow = b.dataset.flow;
+      };
+    });
+    document.querySelectorAll("#cramp-pills .sev-pill").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#cramp-pills .sev-pill").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        selectedCramps = Number(b.dataset.cramps);
+      };
+    });
 
     document.getElementById("cycle-form").onsubmit = async (e) => {
       e.preventDefault();
@@ -809,8 +846,8 @@
           body: JSON.stringify({
             start_date: fd.get("start_date"),
             end_date: fd.get("end_date") || null,
-            flow_level: fd.get("flow_level"),
-            cramps_severity: Number(fd.get("cramps_severity")),
+            flow_level: selectedFlow,
+            cramps_severity: selectedCramps,
             pain_notes: fd.get("pain_notes"),
           }),
         });
@@ -831,87 +868,108 @@
   async function renderSymptoms() {
     document.getElementById("page-title").textContent = t("nav.symptoms");
     const logs = await api("/api/symptoms");
+    const SYM_ICONS = {
+      acne: "✨", hair_fall: "💇‍♀️", facial_hair: "🌸", weight_changes: "⚖️",
+      bloating: "🫧", fatigue: "😴", mood_changes: "💭", sleep_problems: "🌙",
+      headaches: "🤕", period_irregularities: "🗓️", other: "➕",
+    };
+    let chosenSeverity = 3;
+
     document.getElementById("app-content").innerHTML = `
-      <div class="grid-2">
-        <div class="card">
-          <h3>${t("symptoms.logTitle")}</h3>
-          <form id="symptom-form">
-            <div class="grid-2">
-              <div class="form-group">
-                <label>${t("symptoms.chooseSym")}</label>
-                <select name="symptom_type" id="sym-type-select">
-                  ${SYMPTOM_TYPES.map((s) => `<option value="${s}">${t("symptoms.labels." + s)}</option>`).join("")}
-                </select>
-              </div>
-              <div class="form-group"><label>${t("symptoms.date")}</label><input type="date" name="log_date" value="${new Date().toISOString().slice(0, 10)}" /></div>
-            </div>
-            <div class="form-group" id="custom-sym-wrap" style="display:none;">
-              <label>${t("symptoms.customName")}</label><input type="text" name="custom_label" />
-            </div>
-            <div class="form-group">
-              <label>त्रास किती आहे?</label>
-              <select name="severity">
-                <option value="1">खूप कमी</option>
-                <option value="2">थोडा</option>
-                <option value="3" selected>मध्यम</option>
-                <option value="5">खूप जास्त</option>
-              </select>
-            </div>
-            <div class="form-group"><label>${t("dash.notesLabel")}</label><input type="text" name="notes" placeholder="${t("symptoms.notesPh")}" /></div>
-            <button type="submit" class="btn btn-primary">${t("symptoms.saveSym")}</button>
-            <button type="button" class="btn btn-accent" id="btn-sym-to-diet" style="margin-left:8px;">🥗 काय खावे?</button>
-            <button type="button" class="btn btn-secondary" id="btn-sym-to-yoga" style="margin-left:6px;">🧘‍♀️ योगा फोटो पहा</button>
-          </form>
+      <div class="card" style="margin-bottom:18px;">
+        <h3 style="margin:0 0 6px;">फक्त एका क्लिकवर तुमचा त्रास (लक्षण) नोंदवा</h3>
+        <p class="muted" style="margin:0 0 10px;">१. आधी त्रास किती आहे ते निवडा, आणि २. खालीलपैकी कोणत्याही एका बॉक्सवर क्लिक करा — लगेच नोंद होईल:</p>
+        <div class="pill-row" id="sym-sev-pills">
+          <button type="button" class="sev-pill" data-sev="2">थोडा त्रास</button>
+          <button type="button" class="sev-pill active" data-sev="3">मध्यम त्रास</button>
+          <button type="button" class="sev-pill" data-sev="5">खूप जास्त त्रास</button>
         </div>
-        <div class="card"><h3>${t("symptoms.chartTitle")}</h3><div id="symptom-trend-chart"></div></div>
+        <div class="tap-grid" id="sym-block-grid">
+          ${SYMPTOM_TYPES.map((s) => `
+            <button type="button" class="tap-block sym-tap-btn" data-type="${s}">
+              <span class="tap-block-icon">${SYM_ICONS[s] || "🩺"}</span>
+              <span>${t("symptoms.labels." + s)}</span>
+            </button>
+          `).join("")}
+        </div>
+        <div id="custom-sym-bar" class="hidden" style="margin-top:12px;display:flex;gap:8px;">
+          <input type="text" id="custom-sym-input" placeholder="इतर त्रासाचे नाव लिहा..." />
+          <button type="button" class="btn btn-primary" id="btn-save-custom-sym">${t("saveBtn")}</button>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-accent" id="btn-sym-to-diet">🥗 या त्रासानुसार काय खावे?</button>
+          <button type="button" class="btn btn-secondary" id="btn-sym-to-yoga">🧘‍♀️ योगा फोटो पहा</button>
+        </div>
       </div>
-      <div class="card" style="margin-top:18px;">
-        <h3>${t("symptoms.timelineTitle")}</h3>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>तारीख</th><th>लक्षण</th><th>तीव्रता</th><th>टीप</th><th></th></tr></thead>
-            <tbody>
-              ${logs.map((s) => `
-                <tr>
-                  <td>${s.log_date}</td>
-                  <td><span class="tag">${s.custom_label || t("symptoms.labels." + s.symptom_type) || s.symptom_type}</span></td>
-                  <td>${s.severity}/5</td>
-                  <td>${s.notes || "—"}</td>
-                  <td><button class="btn btn-danger btn-sm del-sym" data-id="${s.id}">✕</button></td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
+
+      <div class="grid-2">
+        <div class="card"><h3>${t("symptoms.chartTitle")}</h3><div id="symptom-trend-chart"></div></div>
+        <div class="card">
+          <h3>${t("symptoms.timelineTitle")}</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>तारीख</th><th>लक्षण</th><th>तीव्रता</th><th></th></tr></thead>
+              <tbody>
+                ${logs.slice(0, 8).map((s) => `
+                  <tr>
+                    <td>${s.log_date}</td>
+                    <td><span class="tag">${s.custom_label || t("symptoms.labels." + s.symptom_type) || s.symptom_type}</span></td>
+                    <td>${s.severity}/5</td>
+                    <td><button class="btn btn-danger btn-sm del-sym" data-id="${s.id}">✕</button></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     `;
 
-    const sel = document.getElementById("sym-type-select");
-    sel.onchange = () => {
-      document.getElementById("custom-sym-wrap").style.display = sel.value === "other" ? "block" : "none";
+    document.querySelectorAll("#sym-sev-pills .sev-pill").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#sym-sev-pills .sev-pill").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        chosenSeverity = Number(b.dataset.sev);
+      };
+    });
+
+    async function saveSymBlock(type, customLabel = "") {
+      const res = await api("/api/symptoms", {
+        method: "POST",
+        body: JSON.stringify({
+          symptom_type: type,
+          custom_label: customLabel,
+          severity: chosenSeverity,
+          notes: "ब्लॉक क्लिक नोंद",
+        }),
+      });
+      toast(`नोंद झाली! आहारात "${res.suggested_dish}" जोडले 🥗`, "success");
+      renderSymptoms();
+    }
+
+    document.querySelectorAll(".sym-tap-btn").forEach((b) => {
+      b.onclick = () => {
+        const stype = b.dataset.type;
+        if (stype === "other") {
+          const bar = document.getElementById("custom-sym-bar");
+          bar.classList.remove("hidden");
+          document.getElementById("custom-sym-input").focus();
+        } else {
+          saveSymBlock(stype);
+        }
+      };
+    });
+    document.getElementById("btn-save-custom-sym").onclick = () => {
+      const val = document.getElementById("custom-sym-input").value.trim();
+      if (val) saveSymBlock("other", val);
     };
+
     document.getElementById("btn-sym-to-diet").onclick = () => { state.view = "nutrition"; renderSidebar(); renderCurrentView(); };
     document.getElementById("btn-sym-to-yoga").onclick = () => { state.view = "fitness"; renderSidebar(); renderCurrentView(); };
 
     const pts = logs.slice(0, 10).reverse().map((s) => ({ label: s.log_date.slice(5), value: s.severity }));
     window.PCOSCharts.renderTrendLine("symptom-trend-chart", pts, "#7656C8", 5);
 
-    document.getElementById("symptom-form").onsubmit = async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const res = await api("/api/symptoms", {
-        method: "POST",
-        body: JSON.stringify({
-          log_date: fd.get("log_date"),
-          symptom_type: fd.get("symptom_type"),
-          custom_label: fd.get("custom_label") || "",
-          severity: Number(fd.get("severity")),
-          notes: fd.get("notes"),
-        }),
-      });
-      toast(`लक्षण जतन झाले! आहारात "${res.suggested_dish}" जोडले आहे 🥗`, "success");
-      renderSymptoms();
-    };
     document.querySelectorAll(".del-sym").forEach((b) => {
       b.onclick = async () => {
         await api(`/api/symptoms/${b.dataset.id}`, { method: "DELETE" });
@@ -923,9 +981,16 @@
   async function renderAssistant() {
     document.getElementById("page-title").textContent = t("nav.assistant");
     const starters = {
-      mr: ["PCOS म्हणजे काय?", "पाळी अनियमित का होते?", "महाराष्ट्रीयन जेवण कसे असावे?", "डॉक्टरांना कोणते प्रश्न विचारू?"],
-      hi: ["PCOS क्या है?", "पीरियड्स अनियमित क्यों होते हैं?", "भारतीय भोजन कैसा होना चाहिए?", "डॉक्टर से क्या पूछें?"],
-      en: ["What is PCOS?", "Why are periods irregular in PCOS?", "Suggest balanced Maharashtrian meals", "What tests do doctors check?"],
+      mr: [
+        "PCOS म्हणजे काय?",
+        "PCOD आणि PCOS मध्ये काय फरक आहे?",
+        "पाळी अनियमित का होते?",
+        "PCOS कमी कसा करावा?",
+        "महाराष्ट्रीयन जेवण कसे असावे?",
+        "दवाखान्यात कधी जावे?"
+      ],
+      hi: ["PCOS क्या है?", "PCOD और PCOS में क्या अंतर है?", "पीरियड्स अनियमित क्यों होते हैं?", "PCOS कम कैसे करें?", "भारतीय भोजन कैसा होना चाहिए?", "डॉक्टर के पास कब जाएं?"],
+      en: ["What is PCOS?", "Difference between PCOD and PCOS", "Why are periods irregular?", "How to manage PCOS?", "Suggest Maharashtrian meals", "When should I visit a clinic?"],
     }[state.lang];
 
     document.getElementById("app-content").innerHTML = `
@@ -938,8 +1003,8 @@
               <input type="checkbox" id="chk-ai-ctx" checked /> ${t("ai.useContext")}
             </label>
           </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-            ${starters.map((q) => `<button type="button" class="btn btn-secondary btn-sm starter-q">${q}</button>`).join("")}
+          <div class="tap-grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin-bottom:12px;">
+            ${starters.map((q) => `<button type="button" class="tap-block starter-q" style="padding:10px;font-size:0.86rem;">💬 ${q}</button>`).join("")}
           </div>
           <div class="chat-box" id="ai-chat-box">
             ${state.chatHistory.length ? state.chatHistory.map((m) => `<div class="chat-msg ${m.role}">${m.html}</div>`).join("") : `<div class="chat-msg ai">${t("ai.welcome")}</div>`}
@@ -951,9 +1016,9 @@
         </div>
 
         <div class="card">
-          <h3>${t("ai.docPrepTitle")}</h3>
-          <p class="muted">${t("ai.docPrepDesc")}</p>
-          <button class="btn btn-accent" id="btn-gen-doc-prep">${t("ai.docPrepBtn")}</button>
+          <h3>माझा वैयक्तिक आरोग्य सारांश</h3>
+          <p class="muted">तुमच्या नोंदवलेल्या पाळी, लक्षणे आणि पुढच्या भेटीसाठीचे प्रश्न येथे पहा.</p>
+          <button class="btn btn-accent" id="btn-gen-doc-prep">आरोग्य सारांश तयार करा</button>
           <div id="doc-prep-output" style="margin-top:14px;"></div>
         </div>
       </div>
@@ -986,7 +1051,7 @@
       }
     }
 
-    document.querySelectorAll(".starter-q").forEach((b) => { b.onclick = () => sendQuestion(b.textContent); });
+    document.querySelectorAll(".starter-q").forEach((b) => { b.onclick = () => sendQuestion(b.textContent.replace(/^💬\s*/, "")); });
     document.getElementById("ai-chat-form").onsubmit = (e) => {
       e.preventDefault();
       const val = document.getElementById("ai-input").value.trim();
@@ -1368,11 +1433,17 @@
     const symPts = symptoms.slice(0, 10).reverse().map((s) => ({ label: s.log_date.slice(5), value: s.severity }));
     const cycItems = (cyclesData.cycles || []).filter((c) => c.cycle_length_days).slice(0, 6).reverse().map((c) => ({ label: c.start_date.slice(5), value: c.cycle_length_days }));
 
+    const hp = (state.user && state.user.health_profile) || {};
     document.getElementById("app-content").innerHTML = `
       <div class="card" style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
         <div>
           <h3 style="margin:0;">${t("progress.bannerTitle")}</h3>
           <p class="muted" style="margin:4px 0 0;">${t("progress.bannerDesc")}</p>
+          <div style="margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;">
+            <span class="tag">👤 नाव: ${state.user ? state.user.full_name : ""}</span>
+            <span class="tag tag-accent">🎂 वय: ${hp.age ? hp.age + " वर्षे" : "नोंदलेले नाही"}</span>
+            <span class="tag tag-accent">⚖️ वजन: ${hp.weight_kg ? hp.weight_kg + " kg" : "नोंदलेले नाही"}</span>
+          </div>
         </div>
         <button class="btn btn-primary" id="btn-download-pdf">${t("progress.downloadPdf")}</button>
       </div>
@@ -1554,12 +1625,17 @@
   async function renderSettings() {
     document.getElementById("page-title").textContent = t("nav.settings");
     const u = state.user;
+    const hp = u.health_profile || {};
     document.getElementById("app-content").innerHTML = `
       <div class="grid-2">
         <div class="card">
           <h3>${t("settings.profileTitle")}</h3>
           <form id="settings-form">
             <div class="form-group"><label>${t("fullNameLabel")}</label><input type="text" name="full_name" value="${u.full_name}" required /></div>
+            <div class="grid-2">
+              <div class="form-group"><label>वय (वर्षे)</label><input type="number" name="age" value="${hp.age || ""}" min="18" max="100" placeholder="उदा. 25" /></div>
+              <div class="form-group"><label>वजन (kg)</label><input type="number" step="0.5" name="weight_kg" value="${hp.weight_kg || ""}" min="25" max="250" placeholder="उदा. 58" /></div>
+            </div>
             <div class="form-group">
               <label>भाषा</label>
               <select name="language">
@@ -1588,7 +1664,10 @@
     document.getElementById("settings-form").onsubmit = async (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
-      const res = await api("/api/profile", { method: "PUT", body: JSON.stringify({ full_name: fd.get("full_name"), language: fd.get("language") }) });
+      const body = { full_name: fd.get("full_name"), language: fd.get("language") };
+      if (fd.get("age")) body.age = Number(fd.get("age"));
+      if (fd.get("weight_kg")) body.weight_kg = Number(fd.get("weight_kg"));
+      const res = await api("/api/profile", { method: "PUT", body: JSON.stringify(body) });
       state.user = res.user;
       setLanguage(res.user.language);
       toast("माहिती अद्ययावत झाली!", "success");

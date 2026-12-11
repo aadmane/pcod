@@ -54,6 +54,8 @@ def _serialize_user(user: User) -> dict:
         "notify_water": user.notify_water,
         "notify_exercise": user.notify_exercise,
         "health_profile": {
+            "age": hp.age if hp else None,
+            "weight_kg": hp.weight_kg if hp else None,
             "average_cycle_length": hp.average_cycle_length if hp else 30,
             "last_period_start": str(hp.last_period_start) if (hp and hp.last_period_start) else None,
             "dietary_preference": hp.dietary_preference if hp else "veg",
@@ -161,6 +163,10 @@ def update_profile(payload: ProfileUpdateRequest, user: User = Depends(get_curre
         hp = HealthProfile(user_id=user.id)
         db.add(hp)
 
+    if payload.age is not None:
+        hp.age = payload.age
+    if payload.weight_kg is not None:
+        hp.weight_kg = payload.weight_kg
     if payload.average_cycle_length is not None:
         hp.average_cycle_length = payload.average_cycle_length
     if payload.last_period_start is not None:

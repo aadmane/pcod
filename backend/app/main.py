@@ -23,6 +23,17 @@ app.add_middleware(
 @app.on_event("startup")
 def on_startup():
     Base.metadata.create_all(bind=engine)
+    # Safe lightweight migration for existing SQLite/PostgreSQL databases
+    from sqlalchemy import text
+    with engine.begin() as conn:
+        for col_sql in [
+            "ALTER TABLE health_profiles ADD COLUMN age INTEGER",
+            "ALTER TABLE health_profiles ADD COLUMN weight_kg FLOAT",
+        ]:
+            try:
+                conn.execute(text(col_sql))
+            except Exception:
+                pass
     db = SessionLocal()
     try:
         seed_database(db)

@@ -286,6 +286,8 @@ def seed_database(db: Session) -> None:
         db.add(
             HealthProfile(
                 user_id=demo.id,
+                age=26,
+                weight_kg=58.5,
                 average_cycle_length=34,
                 last_period_start=today - timedelta(days=18),
                 dietary_preference="veg",

@@ -32,6 +32,8 @@ class ProfileUpdateRequest(BaseModel):
     language: Optional[str] = Field(default=None, pattern="^(en|mr|hi)$")
     age_group: Optional[str] = None
     onboarding_completed: Optional[bool] = None
+    age: Optional[int] = Field(default=None, ge=18, le=100)
+    weight_kg: Optional[float] = Field(default=None, ge=25.0, le=250.0)
     average_cycle_length: Optional[int] = Field(default=None, ge=15, le=120)
     last_period_start: Optional[date] = None
     dietary_preference: Optional[str] = None
